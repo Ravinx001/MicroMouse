@@ -1,0 +1,47 @@
+# Build files
+build/
+*.o
+*.elf
+*.hex
+*.map
+*.lst
+*.d
+*.eep
+*.lss
+*.sym
+
+# Backup files
+*.bak
+*.old
+*~
+*.swp
+*.swo
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE files
+.vscode/
+.idea/
+*.code-workspace
+
+# Arduino build files
+*.ino.hex
+*.ino.elf
+*.ino.with_bootloader.hex
+
+# Simulation files
+*.sim
+
+# Log files
+*.log
+
+# Compressed files
+*.zip
+*.tar.gz
+*.rar
+
+# Don't ignore Makefile
+!Makefile
