@@ -42,9 +42,9 @@ The robot features a **dual feedback control system** that fuses:
 
 <div align="center">
 
-https://github.com/user-attachments/assets/video/Micro%20Mouse%20Full%20Video.mp4
+[![MicroMouse Demo](https://img.youtube.com/vi/3jqeuW0bijE/0.jpg)](https://youtube.com/shorts/3jqeuW0bijE)
 
-**[📥 Watch Full Demo Video](video/Micro%20Mouse%20Full%20Video.mp4)**
+**[▶️ Watch on YouTube](https://youtube.com/shorts/3jqeuW0bijE)** | **[📥 Download Full Video](video/Micro%20Mouse%20Full%20Video.mp4)**
 
 *Watch the MicroMouse autonomously navigate through a maze using the left-hand rule algorithm*
 
