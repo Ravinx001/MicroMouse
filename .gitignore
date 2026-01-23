@@ -45,3 +45,6 @@ desktop.ini
 
 # Don't ignore Makefile
 !Makefile
+
+# Large video files
+video/*.mp4
