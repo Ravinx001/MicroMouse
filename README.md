@@ -52,6 +52,119 @@ https://github.com/user-attachments/assets/video/Micro%20Mouse%20Full%20Video.mp
 
 ---
 
+## 🚀 Getting Started
+
+### Quick Start Guide
+
+Follow these steps to build and run your own MicroMouse:
+
+```mermaid
+flowchart LR
+    A[1️⃣ Clone Repo] --> B[2️⃣ Assemble Hardware]
+    B --> C[3️⃣ Print Chassis]
+    C --> D[4️⃣ Wire Components]
+    D --> E[5️⃣ Flash Code]
+    E --> F[6️⃣ Calibrate]
+    F --> G[🎉 Run!]
+```
+
+### Step 1: Clone the Repository
+
+```bash
+git clone https://github.com/Ravinx001/MicroMouse.git
+cd MicroMouse
+```
+
+### Step 2: Gather Components
+
+Ensure you have all components from the [Bill of Materials](#-bill-of-materials-bom):
+- Arduino Nano (ATmega328P)
+- TB6612FNG motor driver
+- 2× N20 gear motors with encoders
+- 3× HC-SR04 ultrasonic sensors
+- 7.4V LiPo battery
+- Wheels and caster
+
+### Step 3: Print the Chassis
+
+1. Download [`body_3D_design/micromouse_body_3d_design.stl`](body_3D_design/micromouse_body_3d_design.stl)
+2. Print with **PLA/PETG**, 0.2mm layer height, 25% infill
+3. Allow 4+ hours for printing
+
+### Step 4: Wire the Electronics
+
+Connect components according to the [Pin Configuration](#-pin-configuration) table:
+
+| **Connection** | **Arduino Pin** |
+|----------------|-----------------|
+| Left Motor PWM | D5 |
+| Right Motor PWM | D3 |
+| Motor Driver STBY | D8 |
+| Left Ultrasonic TRIG/ECHO | A4/A5 |
+| Front Ultrasonic TRIG/ECHO | D9/D10 |
+| Right Ultrasonic TRIG/ECHO | D11/D12 |
+| Left Encoder A/B | A0/A1 |
+| Right Encoder A/B | A2/A3 |
+
+### Step 5: Install Toolchain & Flash
+
+**Windows:**
+```bash
+# Install WinAVR or AVR Toolchain
+# Download from: https://www.microchip.com/mplab/avr-support/avr-and-arm-toolchains-c-compilers
+
+# Update COM port in Makefile
+notepad Makefile  # Change PORT = COM3 to your port
+
+# Build and flash
+make build
+make flash
+```
+
+**Linux/macOS:**
+```bash
+# Install AVR toolchain
+sudo apt install gcc-avr avr-libc avrdude  # Debian/Ubuntu
+brew install avr-gcc avrdude               # macOS
+
+# Update port and flash
+# Linux: PORT = /dev/ttyUSB0
+# macOS: PORT = /dev/cu.usbserial-*
+make build
+make flash
+```
+
+### Step 6: Calibrate Encoders
+
+```bash
+# Flash calibration program
+make calibrate
+
+# Open Serial Monitor at 9600 baud
+# Manually rotate each wheel one full revolution
+# Note the tick count displayed
+# Update TICKS_PER_REVOLUTION in include/config.h
+```
+
+### Step 7: Test & Run!
+
+1. Place robot at maze entrance
+2. Power on - wait for 3-second countdown
+3. Watch it solve the maze autonomously!
+
+### 🔧 First-Time Tuning Checklist
+
+| **Check** | **Action** |
+|-----------|------------|
+| ☐ Motors spin correctly | Both wheels forward when expected |
+| ☐ Sensors read distances | Open Serial Monitor, verify L/F/R readings |
+| ☐ 90° turns are accurate | Adjust `TURN_90_COMPENSATION` if needed |
+| ☐ Wall following is smooth | Tune PID gains if oscillating |
+
+> 💡 **Tip:** Start with the robot in a simple straight corridor before testing in a full maze!
+
+---
+
 ## ✨ Key Features & Capabilities
 
 ### 🧭 **Left-Hand Rule Maze Solving**
